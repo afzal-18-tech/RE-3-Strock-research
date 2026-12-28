@@ -1,0 +1,133 @@
+Feature,Mean_Abs_SHAP
+num__ NIHSS (use Neurology consult but also in EDIS under Assessment),0.454694848899779
+num__missingindicator_Hemoglobin A1C (%),0.21924729076886476
+num__HDL (mg/dL),0.18453523569958752
+num__Systolic Extraction,0.17835742780133493
+num__Blood Glucose (mg/dL),0.12164251300593536
+num__Blood Cholesterol (mg/dL),0.10616613614061803
+"num__LDL (mg/dL) Use calculated first, then direct if not able to calculate",0.10597399115842436
+num__Enc - Age,0.10470275070902159
+num__Diastolic Extraction,0.08986338104949491
+"cat__Indicate (M;Government Medicare, CM;Commercial Medicare (Advantage), C;Comercial, U;Uninsured(selfpay), SM;State Medicaid, CA;Commercial Medicaid (Exchange), VA;Government VA, WC; Workmans Comp, NF;No Fault, +is a AARP Supplement - tend to be in office not in hospital)_CM",0.0652716051784952
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_infrequent_sklearn",0.05849297726639296
+num__Hemoglobin A1C (%),0.05418736045921333
+num__missingindicator_ NIHSS (use Neurology consult but also in EDIS under Assessment),0.04177431483006514
+"num__missingindicator_LDL (mg/dL) Use calculated first, then direct if not able to calculate",0.039470661242957915
+cat__Anticoagulant_Blank_Unknown,0.03752521214611072
+cat__COPD/Asthma_Blank_Unknown,0.031766666983079915
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_less than 3 hours, approx 1 hour",0.031758111373086644
+cat__Primary Care Provider Listed on Face Sheet? If it is noticed that the PCP is not an MD or PA try to note this in () i.e. (NP) or (DO)_Yes,0.029297097841006092
+cat__Hypertension_Blank_Unknown,0.024468863738221158
+cat__Hyperlipidemia_Blank_Unknown,0.024281809826254514
+cat__Aspirin_Blank_Unknown,0.023377728546090323
+cat__Diabetes_Blank_Unknown,0.02232458332983152
+cat__Smoking Status_Former,0.022244311131656296
+"cat__Indicate (M;Government Medicare, CM;Commercial Medicare (Advantage), C;Comercial, U;Uninsured(selfpay), SM;State Medicaid, CA;Commercial Medicaid (Exchange), VA;Government VA, WC; Workmans Comp, NF;No Fault, +is a AARP Supplement - tend to be in office not in hospital)_M",0.01496124749405455
+cat__Enc - Race_Caucasian,0.01429414615892071
+num__Troponin I (ng/mL),0.013797363948671072
+cat__Evidence of previous stroke-related visits on record?  (Neurology notes and EDIS Record can be referenced)_No (TIA only),0.013715285003033172
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_greater than 24 hours",0.013018320401019315
+"cat__Indicate (M;Government Medicare, CM;Commercial Medicare (Advantage), C;Comercial, U;Uninsured(selfpay), SM;State Medicaid, CA;Commercial Medicaid (Exchange), VA;Government VA, WC; Workmans Comp, NF;No Fault, +is a AARP Supplement - tend to be in office not in hospital)_C",0.012765123190917457
+cat__Evidence of previous stroke-related visits on record?  (Neurology notes and EDIS Record can be referenced)_No,0.012497016225421346
+cat__Chronic Pain_Blank_Unknown,0.012461638791293547
+cat__Enc - Gender_F,0.011959333569812233
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_greater than 24 hours, approx 3 days",0.011913855673709244
+cat__Phychosis_Blank_Unknown,0.011191737255993248
+cat__Evidence of previous stroke-related visits on record?  (Neurology notes and EDIS Record can be referenced)_Yes,0.010939128562610687
+cat__Smoking Status_Yes,0.010603325609976564
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_less than 3 hours, approx 1.5 hours",0.010547695167850604
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_greater than 24 hours, approx 2 days",0.01050219013850147
+cat__Hypothyroidism_Blank_Unknown,0.010126711648044009
+cat__Depression_Blank_Unknown,0.009378583626761583
+cat__Cardiac Arhythmia_Blank_Unknown,0.008406275608085089
+cat__Anxiety_Blank_Unknown,0.008209641795794418
+cat__Allergy_Blank_Unknown,0.007610459682498838
+cat__Smoking Status_No,0.007493850744199379
+"cat__Indicate (M;Government Medicare, CM;Commercial Medicare (Advantage), C;Comercial, U;Uninsured(selfpay), SM;State Medicaid, CA;Commercial Medicaid (Exchange), VA;Government VA, WC; Workmans Comp, NF;No Fault, +is a AARP Supplement - tend to be in office not in hospital)_CA",0.005591296888897253
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_less than 3 hours, approx 2.5 hours",0.004940153308864636
+cat__Hyperlipidemia_Recorded,0.004824678466366316
+cat__Primary Care Provider Listed on Face Sheet? If it is noticed that the PCP is not an MD or PA try to note this in () i.e. (NP) or (DO)_Out of area? Yes,0.004547552162936087
+cat__Enc - Race_Black,0.004445033497851298
+cat__Primary Care Provider Listed on Face Sheet? If it is noticed that the PCP is not an MD or PA try to note this in () i.e. (NP) or (DO)_Yes (NP),0.004401288249735197
+cat__Depression_Recorded,0.004273233752470634
+cat__Anticoagulant_Recorded,0.003654589759942767
+cat__Primary Care Provider Listed on Face Sheet? If it is noticed that the PCP is not an MD or PA try to note this in () i.e. (NP) or (DO)_Yes (DO),0.0035287345031347612
+cat__Primary Care Provider Listed on Face Sheet? If it is noticed that the PCP is not an MD or PA try to note this in () i.e. (NP) or (DO)_No,0.003403768074785032
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_less than 3 hours, approx 1.25 hours",0.003313539820624195
+num__missingindicator_Troponin I (ng/mL),0.0032430674460228862
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_3 to 6 hours, approx 5 hours",0.0032318336480741724
+cat__Diabetes_Recorded,0.0024003551440584052
+cat__Congestive Heart Failure_Blank_Unknown,0.0021043579256578428
+cat__Enc - Gender_M,0.0017449190317732264
+num__missingindicator_Blood Cholesterol (mg/dL),0.0011801677111249876
+cat__Aspirin_Recorded,0.0010347404757242266
+cat__Lab Evidence of Drug Panel (urine tox screen) Often Ethanol appears too but not looking at this per se_No,0.0008372101383586441
+cat__Allergy_Recorded,0.0003871903372454108
+cat__Seizure_Blank_Unknown,0.0003663700179914599
+cat__Chronic Pain_Recorded,0.00035029089680333787
+cat__Hypertension_Recorded,0.0002972424197572034
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_greater than 24 hours, approx 1 day",0.00029645546261825717
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_less than 3 hours, approx 2 hours",0.00029571287183723484
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_less than 3 hours",0.00025019123408603466
+cat__Anxiety_Recorded,0.00022729885628842506
+cat__Renal Disease_Blank_Unknown,0.0
+"cat__Indicate (M;Government Medicare, CM;Commercial Medicare (Advantage), C;Comercial, U;Uninsured(selfpay), SM;State Medicaid, CA;Commercial Medicaid (Exchange), VA;Government VA, WC; Workmans Comp, NF;No Fault, +is a AARP Supplement - tend to be in office not in hospital)_infrequent_sklearn",0.0
+"cat__Indicate (M;Government Medicare, CM;Commercial Medicare (Advantage), C;Comercial, U;Uninsured(selfpay), SM;State Medicaid, CA;Commercial Medicaid (Exchange), VA;Government VA, WC; Workmans Comp, NF;No Fault, +is a AARP Supplement - tend to be in office not in hospital)_WC",0.0
+cat__Congestive Heart Failure_Recorded,0.0
+cat__Cardiac Arhythmia_Recorded,0.0
+cat__Renal Disease_infrequent_sklearn,0.0
+cat__Soarian Ethnicity_Not HIS or LAT,0.0
+cat__Soarian Ethnicity_HIS,0.0
+cat__Enc - Race_infrequent_sklearn,0.0
+"cat__Indicate (M;Government Medicare, CM;Commercial Medicare (Advantage), C;Comercial, U;Uninsured(selfpay), SM;State Medicaid, CA;Commercial Medicaid (Exchange), VA;Government VA, WC; Workmans Comp, NF;No Fault, +is a AARP Supplement - tend to be in office not in hospital)_NF",0.0
+"cat__Indicate (M;Government Medicare, CM;Commercial Medicare (Advantage), C;Comercial, U;Uninsured(selfpay), SM;State Medicaid, CA;Commercial Medicaid (Exchange), VA;Government VA, WC; Workmans Comp, NF;No Fault, +is a AARP Supplement - tend to be in office not in hospital)_SM",0.0
+"cat__Indicate (M;Government Medicare, CM;Commercial Medicare (Advantage), C;Comercial, U;Uninsured(selfpay), SM;State Medicaid, CA;Commercial Medicaid (Exchange), VA;Government VA, WC; Workmans Comp, NF;No Fault, +is a AARP Supplement - tend to be in office not in hospital)_U",0.0
+"cat__Indicate (M;Government Medicare, CM;Commercial Medicare (Advantage), C;Comercial, U;Uninsured(selfpay), SM;State Medicaid, CA;Commercial Medicaid (Exchange), VA;Government VA, WC; Workmans Comp, NF;No Fault, +is a AARP Supplement - tend to be in office not in hospital)_VA",0.0
+cat__Soarian Ethnicity_infrequent_sklearn,0.0
+num__missingindicator_Diastolic Extraction,0.0
+num__missingindicator_Blood Glucose (mg/dL),0.0
+num__missingindicator_Systolic Extraction,0.0
+num__missingindicator_HDL (mg/dL),0.0
+cat__Enc - Race_Hispanic,0.0
+cat__Primary Care Provider Listed on Face Sheet? If it is noticed that the PCP is not an MD or PA try to note this in () i.e. (NP) or (DO)_infrequent_sklearn,0.0
+cat__Smoking Status_not avail,0.0
+cat__Primary Care Provider Listed on Face Sheet? If it is noticed that the PCP is not an MD or PA try to note this in () i.e. (NP) or (DO)_No (ER dept listed),0.0
+cat__Seizure_Recorded,0.0
+cat__Cancer_Blank_Unknown,0.0
+cat__Parkinsons_Recorded,0.0
+cat__Dementia_Recorded,0.0
+cat__Dementia_Blank_Unknown,0.0
+cat__Autoimmune Disease_Recorded,0.0
+cat__Parkinsons_Blank_Unknown,0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_12 to 24 hours, approx 22 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_12 to 24 hours, approx 16 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_12 to 24 hours, approx 15 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_12 to 24 hours, approx 14 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_12 to 24 hours, approx 12 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_12 to 24 hours",0.0
+cat__Hypothyroidism_Recorded,0.0
+cat__COPD/Asthma_Recorded,0.0
+cat__Glaucoma_Blank_Unknown,0.0
+cat__Glaucoma_Recorded,0.0
+cat__Phychosis_Recorded,0.0
+cat__Autoimmune Disease_Blank_Unknown,0.0
+cat__Cancer_Recorded,0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_6 to 12 hours, approx 10 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_3 to 6 hours, approx 4 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_3 to 6 hours, approx 3 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_greater than 24 hours, approx 2 weeks",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_greater than 24 hours, approx 1 week",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_6 to 12 hours, approx 9 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_6 to 12 hours, approx 9.5 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_6 to 12 hours, approx 7.5 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_6 to 12 hours, approx 11 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_6 to 12 hours, approx 6 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_6 to 12 hours, approx 7 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_3 to 6 hours, approx 4.5 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_greater than 24 hours, approx 4 days",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_less than 3 hours, approx 1.75 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_less than 3 hours, approx 2.75 hours",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_less than 3 hours, approx 45 mins",0.0
+"cat__LAST KNOWN WELL - Use the time from symptom onset to admission time to ED - Proposed windows: less than 3 hours, 3 to 6 hours, 6 to 12 hours, 12 to 24 hours, greater than 24 hours_less than 3 hours, approx 30 mins",0.0
+cat__Lab Evidence of Drug Panel (urine tox screen) Often Ethanol appears too but not looking at this per se_Yes,0.0
+cat__Lab Evidence of Drug Panel (urine tox screen) Often Ethanol appears too but not looking at this per se_infrequent_sklearn,0.0

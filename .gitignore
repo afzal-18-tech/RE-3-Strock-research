@@ -1,0 +1,31 @@
+# ─── Raw Data & Protected Documents (NEVER commit) ───
+*.xlsx
+*.xls
+*.zip
+*.pdf
+ICD-10 codes included.xlsx
+StrokeDataRepositoryV3.xlsx
+
+# ─── Virtual Environments & Python Artifacts ───
+.venv_re3/
+.venv/
+venv/
+env/
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ─── Local Duplicates & OS Files ───
+*- Copy*
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# ─── Generated Outputs (keep only curated aggregate CSVs if explicitly added) ───
+re3_pathA_outputs/
