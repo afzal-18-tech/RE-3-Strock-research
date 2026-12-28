@@ -1,6 +1,6 @@
-# RE3-Stroke (Path A): Leak-Free Retrospective Encounter-Level Benchmark
+# RE3-Stroke: Leak-Free Retrospective Encounter-Level Benchmark
 
-Release bundle prepared for GitHub / Zenodo archival (BSPC Option C). Contains the runnable benchmark pipeline, pinned dependency manifest, audit documentation, and aggregate evaluation outputs. **No patient-level spreadsheets are redistributed in this package.**
+Release bundle prepared for GitHub. Contains the runnable benchmark pipeline, pinned dependency manifest, audit documentation, and aggregate evaluation outputs. **No patient-level spreadsheets are redistributed in this package.**
 
 ---
 
@@ -31,21 +31,21 @@ All 1,731 encounters map with zero unmapped ICD-10 billing codes (`I63*` → `Is
 
 | File | Description |
 |---|---|
-| `re3_pathA_full_pipeline.py` | End-to-end leak-free benchmark, post-hoc calibration, missingness baseline, and native `LightGBM` `TreeExplainer` audit (includes Patch 1: `NIHSS` regex parsing, Patch 2: in-fold balanced `sample_weight` for `XGBoost`, and `.to_numpy()` on the Missingness-Only baseline). |
+| `re3_full_pipeline.py` | End-to-end leak-free benchmark, post-hoc calibration, missingness baseline, and native `LightGBM` `TreeExplainer` audit (includes Patch 1: `NIHSS` regex parsing, Patch 2: in-fold balanced `sample_weight` for `XGBoost`, and `.to_numpy()` on the Missingness-Only baseline). |
 | `requirements.txt` | Exact package versions verified in `.venv_re3` (Windows 11, Python 3.14.6). |
 | `README.md` | This guide. |
 | `TITLE_GATE_DECISION.md` | Native SHAP additive check results (`max error = 5.329e-15 < 1e-10`, 0 SHAP runtime warnings, 0 `SimpleImputer` warnings) and title decision. |
 | `DATA_QUALITY_AUDIT.md` | Programmatically verified source-data quality findings (`238/1,430` unparsed admission dates, HbA1c/AIC censoring and cutoff issues, JNC-7 BP mismatch, `1,207 mg/dL` glucose, `NIHSS` & `XGBoost` patch status, and legacy duplicate reconciliation). |
 | `CURATOR_CLARIFICATIONS.md` | Summary of 9 verified dataset curator clarifications (Dec 27, 2026) and requested repository provenance citations (Cureus `#267339`, PLOS Global Public Health `10.1371/journal.pgph.0001933`). |
-| `pathA_model_metrics.csv` | Canonical patched benchmark metrics across Primary/Sensitivity cohorts, `M5_Core_NIHSS`, `M7_Broad_Unverified`, `Missingness_Only_M7`, and all 5 models (`LogisticRegression`, `RandomForest`, `ExtraTrees`, `LightGBM`, `XGBoost`) with 800-resample bootstrap 95% CIs. |
-| `pathA_calibration_audit.csv` | Post-hoc `sigmoid` (Platt) and `isotonic` calibration audit on Primary `M7_Broad_Unverified` `LightGBM`. |
+| `model_metrics.csv` | Canonical patched benchmark metrics across Primary/Sensitivity cohorts, `M5_Core_NIHSS`, `M7_Broad_Unverified`, `Missingness_Only_M7`, and all 5 models (`LogisticRegression`, `RandomForest`, `ExtraTrees`, `LightGBM`, `XGBoost`) with 800-resample bootstrap 95% CIs. |
+| `calibration_audit.csv` | Post-hoc `sigmoid` (Platt) and `isotonic` calibration audit on Primary `M7_Broad_Unverified` `LightGBM`. |
 | `shap_global_importance.csv` | Global mean `|SHAP|` values across 132 transformed features from Primary `M7_Broad_Unverified` `LightGBM` (`#1`: `NIHSS` = `0.4547`). |
 
 ---
 
 ## Reproduction Instructions (Windows PowerShell)
 
-1. Place `ICD-10 codes included.xlsx` (obtained from Harvard Dataverse `10.7910/DVN/OYNYB4`) in the same directory as `re3_pathA_full_pipeline.py`.
+1. Place `ICD-10 codes included.xlsx` (obtained from Harvard Dataverse `10.7910/DVN/OYNYB4`) in the same directory as `re3_full_pipeline.py`.
 2. Create an isolated environment and install dependencies:
    ```powershell
    python -m venv .venv_re3
@@ -55,7 +55,7 @@ All 1,731 encounters map with zero unmapped ICD-10 billing codes (`I63*` → `Is
    ```powershell
    .\.venv_re3\Scripts\python.exe re3_pathA_full_pipeline.py
    ```
-4. Outputs are written to `re3_pathA_outputs/`.
+4. Outputs are written to `re3_outputs/`.
 
 ---
 
