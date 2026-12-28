@@ -1,4 +1,4 @@
-# Data Quality & Legacy Reconciliation Audit — RE3-Stroke (Path A)
+# Data Quality & Legacy Reconciliation Audit — RE3-Stroke
 
 **Source Workbook:** `ICD-10 codes included.xlsx` (sheet `Revised_Data_2021_03_01`, `header=1`)
 **Dimensions:** 1,731 rows × 84 columns (23 total worksheets in workbook)
@@ -66,7 +66,7 @@ All 1,731 encounters map cleanly to the three ICD-10 target classes with **zero 
   - Primary (`N=1,430`): 1,418 numeric (`'not avail'`: 12); min `44.0`, p99 `402.3`, max `1,207.0`; `>= 500`: 4 rows; `>= 600`: 3 rows (`1207, 754, 710`). Note `725` is visit `"1 of 2"`.
 
 ### 2.5 Additional Pipeline-Critical Data Findings & Patch Status
-1. **`NIHSS` string coercion bug in `re3_pathA_full_pipeline.py` — FIXED (Patch 1):**
+1. **`NIHSS` string coercion bug in `re3_full_pipeline.py` — FIXED (Patch 1):**
    - Column `' NIHSS (use Neurology consult but also in EDIS under Assessment)'` contains **1,731 / 1,731** formatted text strings (e.g., `'NIHSS = 0'`, `'NIHSS =  3'`, `'NHISS = 1'` [typo], `'NIHSS = unknown'` [n=82]).
    - Pre-patch, line 136 applied `pd.to_numeric(..., errors="coerce")`, turning 100% of NIHSS values to `NaN` (emitting 54 masked `SimpleImputer` `UserWarning`s and dropping NIHSS signal completely).
    - **Patch 1 (applied):** Regex extraction (`r"(\d+)"`) now recovers **1,649 / 1,731** (Full), **1,362 / 1,430** (Primary; `0–40`, median `2.0`, 68 null), and **1,444 / 1,521** (Sensitivity; `0–40`, median `2.0`, 77 null). Unmasked `SimpleImputer` warnings dropped **`54 → 0`**, and `NIHSS` is now the `#1` SHAP feature (`0.4547`).
@@ -75,7 +75,7 @@ All 1,731 encounters map cleanly to the three ICD-10 target classes with **zero 
    - **Patch 2 (applied):** `compute_sample_weight("balanced", y_fold_tr)` is now computed strictly inside each `StratifiedKFold` training fold and on the full dev fit for `XGBoost` (`Primary M7 Hem F1: 0.0000 → 0.3288`, `CV Macro-F1: 0.3802 → 0.5258`).
 3. **Troponin I left-censoring:** 1,383 / 1,731 rows are censored strings (`'<0.05'`: 1,123; `'<0.06'`: 260) plus 152 `'not avail'`, leaving only 196 numeric values coerced into `re3_pathA_full_pipeline.py`.
 4. **Blood Cholesterol censoring & HDL outlier:** `Blood Cholesterol` has 1 `'<50'` string (plus 172 `'not avail'`). `HDL (mg/dL)` contains one extreme outlier: **`556 mg/dL`** (Primary `1 of 1`, Total Cholesterol `228`, LDL `140`).
-5. **Encounter-type / Post-triage leakage check on `re3_pathA_full_pipeline.py`:**
+5. **Encounter-type / Post-triage leakage check on `re3_full_pipeline.py`:**
    - **Excluded (good):** `Enc - Patient Type Desc` (`Inpatient`: 1,379 / `Outpatient`: 352), `Enc - Admission Type Desc`, `Enc - Discharge Date`, `Enc - Discharge Status Desc`, `Enc - Discharge Disposition Desc`, `Calendar Days in Hospital`, `Expired Yes or No`, `Final NIHSS`, `Final Last Known Well`, `tPA (alteplase)`, `Evidence of Bleed following tPA`, `Covid 2020`, `Enc - Primary ICD10 Surgical Procedure Desc`, and `Enc - Primary ICD10 Diagnosis Desc`.
    - **Caveat:** `M7_Broad_Unverified` features (`Blood Glucose`, `Cholesterol`, `LDL`, `HDL`, `Hemoglobin A1C`, `Troponin I`, `LAST KNOWN WELL`, `Lab Evidence of Drug Panel`) and `NIHSS` do **not** have collection timestamps proving strictly pre-triage availability—keep clearly labeled as *"Unverified"*.
    - **Strict in-fold preprocessing verified:** `ColumnTransformer` wraps `SimpleImputer(strategy="median", add_indicator=True)` (+ optional `StandardScaler`) for numerics and `SimpleImputer(strategy="constant", fill_value="Missing")` + `OneHotEncoder(min_frequency=10, handle_unknown="ignore")` for categoricals inside every `Pipeline` fit/CV fold. Zero pre-CV feature selection exists.
@@ -108,10 +108,6 @@ Workspace scan across **554** files (excluding `.venv_re3/`):
   - `logs`: 1
   - `results/calibration`: 1
   - `data/raw` (`StrokeDataRepositoryV3 - Copy.xlsx`): 1
-- **Legacy zip archives present (read-only/isolated):**
-  - `RE3_Stroke_Complete_Research_Package.zip` (617,124 bytes)
-  - `RE3_Stroke_Final_Paper_Evidence_Package.zip` (1,528,454 bytes)
-  - *(Note: `Stroke_Event_Classification_Research.zip` mentioned in prompt was NOT present in workspace.)*
-- **Pre-existing Path A baseline CSVs:** `re3_pathA_benchmark_results.csv`, `re3_pathA_calibration_audit.csv`, and `re3_pathA_feature_importance.csv` were NOT present in workspace.
+  
 - **OneDrive cloud-only (unhydrated) stubs:** **24** files carry OneDrive offline/recall attributes (e.g., `LICENSE_OR_DATA_ACCESS_NOTES.md`, legacy `results/audit/*`, `results/cohort/*`, `results/shap/shap_global.csv`, `.pytest_cache/*`, `tests/__pycache__/*`) and cannot be read offline.
 - **Canonical output directory:** Only `re3_pathA_outputs/` (and its curated copy in `re3_release/`) is canonical for Track 1 / Path A results.
